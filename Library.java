@@ -39,4 +39,35 @@ public class Library {
         }
         return count;
     }
+    public void borrowBook(String title, Reader reader) {
+        Book book = findBookByTitle(title);
+
+        if (book != null) {
+            if (book.isAvailable()) {
+                book.borrow();
+                reader.increaseBorrowedCount();
+                System.out.println(reader.getFirstName() + " borrowed \"" + title + "\"");
+            } else {
+                System.out.println("Book is not available.");
+            }
+        } else {
+            System.out.println("Book not found.");
+        }
+    }
+
+    public void returnBook(String title, Reader reader) {
+        Book book = findBookByTitle(title);
+
+        if (book != null) {
+            if (!book.isAvailable()) {
+                book.returnBook();
+                reader.decreaseBorrowedCount();
+                System.out.println(reader.getFirstName() + " returned \"" + title + "\"");
+            } else {
+                System.out.println("This book is already in the library.");
+            }
+        } else {
+            System.out.println("Book not found.");
+        }
+    }
 }

@@ -4,23 +4,31 @@ public class Main3 {
         Book book2 = new Book("The Hobbit", "J.R.R. Tolkien", 250, true);
         Book book3 = new Book("1984", "George Orwell", 310, false);
 
+        Reader reader1 = new Reader("Maria", "Podolich", "C001", 0);
+
         Library library = new Library(10);
 
         library.addBook(book1);
         library.addBook(book2);
         library.addBook(book3);
 
+        System.out.println("Before borrowing:");
         library.printAvailableBooks();
 
-        Book foundBook = library.findBookByTitle("The Hobbit");
-        if (foundBook != null) {
-            System.out.println("Book found:");
-            foundBook.printInfo();
-        } else {
-            System.out.println("Book not found.");
-        }
+        library.borrowBook("Harry Potter", reader1);
 
-        int availableCount = library.countAvailableBooks();
-        System.out.println("Number of available books: " + availableCount);
+        System.out.println();
+        System.out.println("After borrowing:");
+        library.printAvailableBooks();
+
+        reader1.printData();
+
+        library.returnBook("Harry Potter", reader1);
+
+        System.out.println();
+        System.out.println("After returning:");
+        library.printAvailableBooks();
+
+        reader1.printData();
     }
 }
